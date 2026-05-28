@@ -1,0 +1,27 @@
+#include <stdio.h>
+
+void imprimirIdaEVolta(struct NoDuplo *head) {
+    if (head == NULL) {
+        printf("A lista de obras esta vazia.\n");
+        return;
+    }
+
+    struct NoDuplo *atual = head;
+
+    printf("Auditoria - Ida (Inicio ao Fim):\n");
+    while (atual->proximo != NULL) {
+        printf("%d -> ", atual->dado);
+        atual = atual->proximo; // Avança
+    }
+    printf("%d\n", atual->dado); 
+
+    printf("\nAuditoria - Volta (Fim ao Inicio):\n");
+    while (atual != NULL) {
+        printf("%d", atual->dado);
+        if (atual->anterior != NULL) {
+            printf(" <- ");
+        }
+        atual = atual->anterior; // Recua ("marcha à ré")
+    }
+    printf("\n");
+}
