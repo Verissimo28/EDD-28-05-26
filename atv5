@@ -1,0 +1,33 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+void removerCpf(struct NoDuplo **head, int cpf_alvo) {
+    if (head == NULL || *head == NULL) {
+        printf("A fila de devedores esta vazia.\n");
+        return;
+    }
+
+    struct NoDuplo *atual = *head;
+
+    while (atual != NULL && atual->dado != cpf_alvo) {
+        atual = atual->proximo;
+    }
+
+    if (atual == NULL) {
+        printf("CPF %d nao encontrado na fila.\n", cpf_alvo);
+        return;
+    }
+
+    if (atual->anterior != NULL) {
+        atual->anterior->proximo = atual->proximo;
+    } else {
+        *head = atual->proximo;
+    }
+
+    if (atual->proximo != NULL) {
+        atual->proximo->anterior = atual->anterior;
+    }
+
+    free(atual);
+    printf("Contribuinte %d removido e lista reestruturada com sucesso.\n", cpf_alvo);
+}
