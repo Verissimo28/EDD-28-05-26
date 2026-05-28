@@ -21,7 +21,7 @@ void imprimirIdaEVolta(struct NoDuplo *head) {
         if (atual->anterior != NULL) {
             printf(" <- ");
         }
-        atual = atual->anterior; // Recua ("marcha à ré")
+        atual = atual->anterior; // Recua
     }
     printf("\n");
 }
