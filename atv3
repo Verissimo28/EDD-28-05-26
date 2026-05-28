@@ -1,0 +1,19 @@
+#include <stdio.h>
+
+int verificarIntegridade(struct NoDuplo *head) {
+    if (head == NULL || head->proximo == NULL) {
+        return 1;
+    }
+
+    struct NoDuplo *atual = head;
+
+    while (atual->proximo != NULL) {
+        
+        if (atual->proximo->anterior != atual) {
+            return 0; 
+        }
+        
+        atual = atual->proximo; 
+
+    return 1;
+}
