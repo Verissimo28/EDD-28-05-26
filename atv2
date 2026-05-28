@@ -1,0 +1,28 @@
+#include <stdio.h>
+
+void buscarComVizinhos(struct NoDuplo *head, int cpf_alvo) {
+    struct NoDuplo *atual = head;
+    
+    while (atual != NULL && atual->dado != cpf_alvo) {
+        atual = atual->proximo;
+    }
+    
+    if (atual == NULL) {
+        printf("Cidadao com CPF %d nao foi encontrado na fila.\n", cpf_alvo);
+        return;
+    }
+    
+    printf("O cidadao [%d] esta na fila.\n", atual->dado);
+    
+    if (atual->anterior != NULL) {
+        printf("-> Na frente dele esta o [%d]\n", atual->anterior->dado);
+    } else {
+        printf("-> Na frente dele esta o [INICIO DA FILA] (Ninguem na frente)\n");
+    }
+    
+    if (atual->proximo != NULL) {
+        printf("-> Atrás dele esta o [%d]\n", atual->proximo->dado);
+    } else {
+        printf("-> Atrás dele esta o [FIM DA FILA] (Ninguem atras)\n");
+    }
+}
